@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم S.G DZ</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--card:#101e33;--line:#29415f;--text:#f5f8ff;--muted:#b8c7dd;--green:#16a34a;--blue:#2563eb;--red:#dc2626;--amber:#d97706}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#07111f,#10243f);color:var(--text);line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:rgba(7,17,31,.94);border-bottom:1px solid var(--line);padding:14px 18px;backdrop-filter:blur(8px)}
+h1{margin:0;font-size:clamp(24px,4vw,38px)}h2{margin:0 0 14px;font-size:22px}.sub{color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+section{background:rgba(16,30,51,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 12px 35px #0005}
+label{display:block;font-weight:700;margin:12px 0 5px}small{display:block;color:var(--muted);font-weight:400}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#081426;color:var(--text);font:inherit}
+textarea{min-height:76px;resize:vertical}.ltr{direction:ltr;text-align:left}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{border:0;border-radius:11px;padding:11px 16px;color:white;background:var(--blue);font:inherit;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:var(--green)}.red{background:var(--red)}.amber{background:var(--amber)}.ghost{background:#243a59}.check{display:flex;gap:10px;align-items:center;background:#0a1830;border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:12px}.check input{width:22px;height:22px}
+#status{white-space:pre-wrap;border-radius:12px;padding:12px;background:#0a1830;border:1px solid var(--line);margin-top:12px}.ok{border-color:#22c55e!important}.err{border-color:#ef4444!important}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;background:#050d18;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:420px;overflow:auto}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;background:#17365d;color:#cfe5ff}.warn{color:#fcd34d}.danger{color:#fca5a5}dialog{max-width:min(760px,94vw);border:1px solid var(--line);border-radius:18px;background:#101e33;color:var(--text)}dialog::backdrop{background:#000a}
+details{margin-top:10px}summary{cursor:pointer;font-weight:800}ol li{margin:8px 0}.pack{border-top:1px solid var(--line);padding-top:8px;margin-top:14px}
+@media(max-width:640px){main{padding:10px}section{padding:14px}button{flex:1}}
+</style>
+</head>
+<body>
+<header><h1>🎛️ لوحة تحكم S.G DZ</h1><div class="sub">تحكم في التطبيق والملفات والروابط وكلمة السر من مكان واحد.</div></header>
+<main>
+<section>
+<h2>1) الاتصال بـ GitHub</h2>
+<p>اللوحة كتقرأ وكتكتب ملف <b class="ltr">update-algeria.json</b> في مستودع <b class="ltr">hasimoya/GTA-data</b>. الرمز كيبقى غير في ذاكرة هاد الصفحة، وما كيتحفظش في المتصفح ولا في الملفات.</p>
+<label>رمز GitHub الخاص <small>Fine-grained token بصلاحية Contents: Read and write لهذا المستودع فقط. ما تصيفطو حتى لشي واحد.</small></label>
+<input id="token" type="password" class="ltr" autocomplete="off" placeholder="github_pat_...">
+<div class="row" style="margin-top:12px">
+<button id="loadToken">تحميل الإعدادات بالرمز</button>
+<button id="loadPublic" class="ghost">تحميل عام للقراءة فقط</button>
+<button id="clearToken" class="red">مسح الرمز من الصفحة</button>
+</div>
+<div id="status">مازال ما تحملات حتى إعدادات.</div>
+<p><span class="badge" id="mode">غير متصل</span> <span class="badge" id="shaBadge">SHA: —</span></p>
+<details><summary>كيفاش نصايب الرمز؟ خطوة بخطوة</summary><ol>
+<li>دخل GitHub من حسابك.</li><li>اضغط صورتك، ثم <b>Settings</b>.</li><li>في الأسفل اختر <b>Developer settings</b>.</li><li>اختر <b>Personal access tokens</b> ثم <b>Fine-grained tokens</b>.</li><li>اضغط <b>Generate new token</b>.</li><li>سميه مثلاً <b>S.G DZ control</b> واختر مدة قصيرة أو مناسبة.</li><li>في Repository access اختر <b>Only select repositories</b> ثم <b>hasimoya/GTA-data</b>.</li><li>في Permissions افتح Repository permissions واختر <b>Contents: Read and write</b>. ما تزيد حتى صلاحية أخرى.</li><li>اضغط Generate token وانسخو مباشرة، حيث GitHub ما غاديش يعاود يوريه ليك.</li><li>لصقو هنا. ملي تسالي اضغط «مسح الرمز من الصفحة».</li></ol></details>
+</section>
+
+<div class="grid">
+<section><h2>2) الحالة العامة</h2>
+<label>رقم إصدار الملفات dataVersion</label><input id="dataVersion" type="number" min="1" step="1">
+<label>اسم إصدار الملفات versionName</label><input id="versionName" class="ltr">
+<label class="check"><input id="downloadEnabled" type="checkbox"> التنزيل مفعّل</label>
+<label class="check"><input id="maintenance" type="checkbox"> وضع الصيانة مفعّل</label>
+<label>رسالة الصيانة</label><textarea id="maintenanceMessage"></textarea>
+</section>
+
+<section><h2>3) الإعلان داخل التطبيق</h2>
+<label class="check"><input id="announcementEnabled" type="checkbox"> إظهار الإعلان</label>
+<label>عنوان الإعلان</label><input id="announcementTitle">
+<label>نص الإعلان</label><textarea id="announcementMessage"></textarea>
+<label>رابط الإعلان (اختياري)</label><input id="announcementUrl" class="ltr" placeholder="https://...">
+</section>
+
+<section><h2>4) الروابط والخانات</h2>
+<label>رابط الرئيسية / المدونة</label><input id="homeUrl" class="ltr">
+<label>يوتيوب</label><input id="youtubeUrl" class="ltr">
+<label>فيسبوك</label><input id="facebookUrl" class="ltr">
+<label>تيليغرام</label><input id="telegramUrl" class="ltr">
+<label>إنستغرام</label><input id="instagramUrl" class="ltr">
+<label>رابط فيديو كلمة السر</label><input id="passwordVideoUrl" class="ltr">
+<label class="check"><input id="showHomeTab" type="checkbox"> إظهار خانة الرئيسية</label>
+<label class="check"><input id="showFavoritesTab" type="checkbox"> إظهار خانة المفضلة</label>
+</section>
+
+<section><h2>5) التحديث الإجباري</h2>
+<p class="warn">تنبيه: إذا زدت الرقم على نسخة المستخدم وما كانش رابط التحديث صحيح، التطبيق غادي يوقف عندو حتى ينزل النسخة الجديدة.</p>
+<label>أقل versionCode مسموح</label><input id="minAppVersionCode" type="number" min="0" step="1">
+<label>رابط تنزيل التحديث</label><input id="updateUrl" class="ltr" placeholder="https://...">
+<label>رسالة التحديث الإجباري</label><textarea id="forceUpdateMessage"></textarea>
+</section>
+</div>
+
+<section><h2>6) ملفات المود حسب المعالج</h2>
+<p>الملفات الكبيرة كتبقى في MediaFire أو أي استضافة ملفات. هنا كتبدل غير الرابط والبصمة والحجم. خاص الرابط والبصمة والحجم يكونوا ديال نفس الملف بالضبط.</p>
+<div id="packs"></div>
+</section>
+
+<section><h2>7) كلمة سر التنزيل</h2>
+<p id="passwordState">الحالة: مازال ما تحملات الإعدادات.</p>
+<p>كلمة السر الجديدة ما كتتحفظش كما هي. المتصفح كيحسب بصمة PBKDF2-HMAC-SHA256 بملح عشوائي، وكيتحفظ غير رقم النسخة والملح والبصمة وعدد الدورات. ملي تبدلها، الهواتف اللي كانت مفتوحة غادي تعاود تطلب كلمة السر الجديدة.</p>
+<label>كلمة السر الجديدة</label><input id="newPassword" type="password" autocomplete="new-password">
+<label>عاود كلمة السر الجديدة</label><input id="newPassword2" type="password" autocomplete="new-password">
+<div class="row" style="margin-top:12px"><button id="preparePassword" class="amber">تجهيز تغيير كلمة السر</button><button id="removePassword" class="red">حذف كلمة السر عن بُعد والرجوع للمضمّنة</button></div>
+<p class="danger">ما تضغط الحفظ حتى تراجع الملخص. حذف كلمة السر عن بُعد كيرجع التطبيق لكلمة السر المضمّنة الأصلية.</p>
+</section>
+
+<section><h2>8) المراجعة والحفظ</h2>
+<div class="row">
+<button id="review">مراجعة التغييرات</button>
+<button id="save" class="green" disabled>حفظ في GitHub</button>
+<button id="exportBtn" class="ghost">تنزيل نسخة احتياطية JSON</button>
+<label style="margin:0"><span class="badge">استيراد JSON</span><input id="importFile" type="file" accept="application/json,.json" hidden></label>
+</div>
+<pre id="diff">اضغط «مراجعة التغييرات» قبل الحفظ.</pre>
+<details><summary>معاينة JSON الكاملة</summary><pre id="preview">{}</pre></details>
+</section>
+
+<section><h2>دليل النشر المجاني على GitHub Pages</h2><ol>
+<li>صايب مستودع جديد في GitHub، مثلاً <b class="ltr">sg-dz-control-panel</b>. يقدر يكون Public حيث اللوحة ما فيهاش حتى سر؛ الرمز كيدخلو غير نتا وقت الاستعمال.</li>
+<li>ارفع ملف <b class="ltr">index.html</b> للمستودع.</li>
+<li>دخل <b>Settings</b> ثم <b>Pages</b>.</li>
+<li>في Build and deployment اختر <b>Deploy from a branch</b>.</li>
+<li>اختر الفرع <b>main</b> والمجلد <b>/ (root)</b> ثم Save.</li>
+<li>استنى شوية وغادي يعطيك GitHub رابط اللوحة.</li>
+<li>افتح الرابط، لصق الرمز، حمّل الإعدادات، بدّل، راجع، ثم احفظ.</li></ol>
+<p class="warn">ما تحطش الرمز داخل index.html وما ترفعوش لأي مستودع.</p></section>
+</main>
+
+<dialog id="confirmDialog"><h2>تأكيد الحفظ</h2><p>راجع التغييرات. الحفظ غادي يكتب مباشرة في update-algeria.json والتطبيق غادي يقرأ القيم الجديدة عند الفتح أو الرجوع ليه.</p><pre id="confirmDiff"></pre><div class="row"><button id="confirmSave" class="green">نعم، احفظ</button><button id="cancelSave" class="ghost">رجوع</button></div></dialog>
+
+<script>
+"use strict";
+const OWNER="hasimoya", REPO="GTA-data", PATH="update-algeria.json", BRANCH="main";
+const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
+const $=id=>document.getElementById(id);
+const textFields=["versionName","maintenanceMessage","announcementTitle","announcementMessage","announcementUrl","youtubeUrl","facebookUrl","telegramUrl","instagramUrl","passwordVideoUrl","homeUrl","updateUrl","forceUpdateMessage"];
+const boolFields=["maintenance","announcementEnabled","showHomeTab","showFavoritesTab","downloadEnabled"];
+const numberFields=["dataVersion","minAppVersionCode"];
+const packNames={dxt:"Adreno — DXT",etc:"Mali — ETC",pvr:"PowerVR — PVR"};
+let original=null,currentSha="",loadedWithToken=false,pendingPassword=null;
+
+function makePacks(){
+ const host=$("packs");
+ for(const key of Object.keys(packNames)){
+  const div=document.createElement("div");div.className="pack";
+  div.innerHTML=`<h3>${packNames[key]} <span class="ltr">(${key})</span></h3>
+  <label>رابط الملف</label><input id="pack-${key}-url" class="ltr">
+  <label>بصمة SHA-256</label><input id="pack-${key}-sha256" class="ltr" maxlength="64">
+  <label>الحجم بالبايت sizeBytes</label><input id="pack-${key}-sizeBytes" type="number" min="1" step="1">`;
+  host.appendChild(div);
+ }
+}
+makePacks();
+
+function setStatus(msg,type=""){const e=$("status");e.textContent=msg;e.className=type;}
+function defaults(){return{dataVersion:4,versionName:"4.0",maintenance:false,maintenanceMessage:"",announcementEnabled:false,announcementTitle:"",announcementMessage:"",announcementUrl:"",youtubeUrl:"",facebookUrl:"",telegramUrl:"",instagramUrl:"",passwordVideoUrl:"",homeUrl:"",showHomeTab:true,showFavoritesTab:true,minAppVersionCode:0,updateUrl:"",forceUpdateMessage:"",downloadEnabled:true,passwordVersion:0,passwordSalt:"",passwordHash:"",passwordIterations:0,packs:{dxt:{url:"",sha256:"",sizeBytes:0},etc:{url:"",sha256:"",sizeBytes:0},pvr:{url:"",sha256:"",sizeBytes:0}}};}
+function normalize(input){
+ const d=defaults(),o=(input&&typeof input==="object")?input:{};
+ for(const k of Object.keys(d)){if(k!=="packs"&&o[k]!==undefined)d[k]=o[k];}
+ for(const k of Object.keys(packNames)){if(o.packs&&o.packs[k])Object.assign(d.packs[k],o.packs[k]);}
+ // Preserve unknown future fields too.
+ for(const k of Object.keys(o)){if(!(k in d))d[k]=o[k];}
+ return d;
+}
+function fill(cfg){
+ for(const k of textFields)$(k).value=cfg[k]??"";
+ for(const k of boolFields)$(k).checked=!!cfg[k];
+ for(const k of numberFields)$(k).value=cfg[k]??0;
+ for(const key of Object.keys(packNames)){
+  $(`pack-${key}-url`).value=cfg.packs[key].url||"";
+  $(`pack-${key}-sha256`).value=cfg.packs[key].sha256||"";
+  $(`pack-${key}-sizeBytes`).value=cfg.packs[key].sizeBytes||0;
+ }
+ pendingPassword=null;$("newPassword").value="";$("newPassword2").value="";
+ updatePasswordState(cfg);refreshPreview();
+}
+function collect(){
+ const cfg=normalize(original||defaults());
+ for(const k of textFields)cfg[k]=$(k).value.trim();
+ for(const k of boolFields)cfg[k]=$(k).checked;
+ for(const k of numberFields)cfg[k]=Number($(k).value);
+ for(const key of Object.keys(packNames)){
+  cfg.packs[key]={url:$(`pack-${key}-url`).value.trim(),sha256:$(`pack-${key}-sha256`).value.trim().toLowerCase(),sizeBytes:Number($(`pack-${key}-sizeBytes`).value)};
+ }
+ if(pendingPassword)Object.assign(cfg,pendingPassword);
+ return cfg;
+}
+function validUrl(v,required=false){
+ if(!v)return !required;
+ try{const u=new URL(v);return u.protocol==="https:"&&!!u.hostname;}catch{return false;}
+}
+function validate(cfg){
+ const errors=[];
+ if(!Number.isInteger(cfg.dataVersion)||cfg.dataVersion<1)errors.push("dataVersion خاصو يكون رقم صحيح أكبر من 0.");
+ if(!cfg.versionName)errors.push("versionName خاوي.");
+ if(!Number.isInteger(cfg.minAppVersionCode)||cfg.minAppVersionCode<0)errors.push("minAppVersionCode خاصو يكون 0 أو أكثر.");
+ for(const k of ["youtubeUrl","facebookUrl","telegramUrl","instagramUrl","passwordVideoUrl","homeUrl"]){
+  if(!validUrl(cfg[k],true))errors.push(`${k} خاصو يكون رابط https صحيح.`);
+ }
+ if(!validUrl(cfg.announcementUrl))errors.push("announcementUrl ماشي رابط https صحيح.");
+ if(cfg.minAppVersionCode>0&&!validUrl(cfg.updateUrl,true))errors.push("ملي minAppVersionCode أكبر من 0 خاص رابط تحديث https صحيح.");
+ if(!validUrl(cfg.updateUrl))errors.push("updateUrl ماشي رابط https صحيح.");
+ for(const key of Object.keys(packNames)){
+  const p=cfg.packs[key];
+  if(!validUrl(p.url,true))errors.push(`رابط ${key} ماشي https صحيح.`);
+  if(!/^[a-f0-9]{64}$/.test(p.sha256))errors.push(`بصمة ${key} خاصها 64 حرف hex.`);
+  if(!Number.isSafeInteger(p.sizeBytes)||p.sizeBytes<=0)errors.push(`حجم ${key} خاصو يكون رقم صحيح أكبر من 0.`);
+ }
+ const pw=cfg.passwordVersion||cfg.passwordSalt||cfg.passwordHash||cfg.passwordIterations;
+ if(pw){
+  if(!Number.isInteger(cfg.passwordVersion)||cfg.passwordVersion<1)errors.push("passwordVersion غير صحيح.");
+  if(!/^[a-f0-9]{32,64}$/.test(cfg.passwordSalt)||cfg.passwordSalt.length%2)errors.push("passwordSalt غير صحيح.");
+  if(!/^[a-f0-9]{64}$/.test(cfg.passwordHash))errors.push("passwordHash غير صحيح.");
+  if(!Number.isInteger(cfg.passwordIterations)||cfg.passwordIterations<100000||cfg.passwordIterations>1000000)errors.push("passwordIterations خاصو يكون بين 100000 و1000000.");
+ }
+ return errors;
+}
+function flatten(v,prefix="",out={}){
+ if(v&&typeof v==="object"&&!Array.isArray(v)){for(const k of Object.keys(v).sort())flatten(v[k],prefix?prefix+"."+k:k,out);}
+ else out[prefix]=v;
+ return out;
+}
+function diffText(before,after){
+ const a=flatten(before||{}),b=flatten(after),keys=[...new Set([...Object.keys(a),...Object.keys(b)])].sort(),lines=[];
+ for(const k of keys){
+  if(JSON.stringify(a[k])!==JSON.stringify(b[k])){
+   const av=k.includes("passwordHash")||k.includes("passwordSalt")?"[بصمة/ملح]":JSON.stringify(a[k]);
+   const bv=k.includes("passwordHash")||k.includes("passwordSalt")?"[بصمة/ملح جديدة]":JSON.stringify(b[k]);
+   lines.push(`${k}: ${av} ← ${bv}`);
+  }
+ }
+ return lines.length?lines.join("\n"):"ما كاين حتى تغيير.";
+}
+function refreshPreview(){try{$("preview").textContent=JSON.stringify(collect(),null,2);}catch{}}
+function updatePasswordState(cfg){
+ const active=Number(cfg.passwordVersion)>0&&cfg.passwordHash;
+ $("passwordState").textContent=active?`الحالة: كلمة سر عن بُعد مفعّلة، النسخة ${cfg.passwordVersion}.`:"الحالة: ما كاينة حتى كلمة سر عن بُعد؛ التطبيق كيستعمل كلمة السر المضمّنة.";
+}
+function b64ToText(b64){
+ const bin=atob(b64.replace(/\s/g,"")),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+ return new TextDecoder().decode(bytes);
+}
+function textToB64(text){
+ const bytes=new TextEncoder().encode(text);let bin="";
+ for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+ return btoa(bin);
+}
+async function githubError(res){
+ let detail="";try{const j=await res.json();detail=j.message||"";}catch{}
+ if(res.status===401)return "الرمز غير صحيح أو سالات صلاحيتو.";
+ if(res.status===403)return "GitHub رفض الطلب. تأكد من صلاحية Contents: Read and write ومن حد الطلبات.";
+ if(res.status===404)return "ما لقيناش المستودع أو الملف، أو الرمز ما عندوش حق يشوفو.";
+ if(res.status===409||res.status===422)return "وقع تعارض: الملف تبدل من بلاصة أخرى. عاود حمّل الإعدادات وراجع من جديد.";
+ return `خطأ GitHub ${res.status}${detail?": "+detail:""}`;
+}
+async function load(useToken){
+ const token=$("token").value.trim();
+ if(useToken&&!token){setStatus("لصق رمز GitHub أولاً.","err");return;}
+ setStatus("كنحمّل الإعدادات...");
+ try{
+  const headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  if(useToken)headers.Authorization=`Bearer ${token}`;
+  const res=await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`,{headers,cache:"no-store"});
+  if(!res.ok)throw new Error(await githubError(res));
+  const data=await res.json();
+  original=normalize(JSON.parse(b64ToText(data.content)));
+  currentSha=data.sha;loadedWithToken=useToken;
+  fill(original);
+  $("mode").textContent=useToken?"متصل — يمكن الحفظ":"قراءة فقط — خاص الرمز للحفظ";
+  $("shaBadge").textContent="SHA: "+currentSha.slice(0,12)+"…";
+  $("save").disabled=!useToken;
+  $("diff").textContent="تحملات الإعدادات. بدّل ثم اضغط «مراجعة التغييرات».";
+  setStatus(useToken?"تحملات الإعدادات بنجاح. يمكنك التعديل والحفظ.":"تحملات الإعدادات للقراءة فقط. للحفظ لصق الرمز وعاود التحميل بالرمز.","ok");
+ }catch(e){setStatus("فشل التحميل: "+e.message,"err");}
+}
+function review(show=true){
+ if(!original){setStatus("حمّل الإعدادات أولاً.","err");return null;}
+ const cfg=collect(),errors=validate(cfg),diff=diffText(original,cfg);
+ $("diff").textContent=errors.length?"أخطاء خاصها تتصلح:\n- "+errors.join("\n- ")+"\n\nالتغييرات:\n"+diff:diff;
+ refreshPreview();
+ if(show)setStatus(errors.length?"كاينة أخطاء في الحقول. صلحها قبل الحفظ.":"المراجعة واجدة. إذا كان كلشي صحيح اضغط الحفظ.",errors.length?"err":"ok");
+ return errors.length?null:{cfg,diff};
+}
+async function save(){
+ const token=$("token").value.trim();
+ if(!loadedWithToken||!token||!currentSha){setStatus("خاصك تحمّل بالرمز قبل الحفظ.","err");return;}
+ const r=review(false);if(!r){setStatus("صلح الأخطاء قبل الحفظ.","err");return;}
+ if(r.diff==="ما كاين حتى تغيير."){setStatus("ما كاين حتى تغيير للحفظ.");return;}
+ $("confirmDiff").textContent=r.diff;$("confirmDialog").showModal();
+}
+async function confirmSave(){
+ $("confirmDialog").close();
+ const token=$("token").value.trim(),r=review(false);if(!r)return;
+ setStatus("كنحفظ في GitHub...");
+ try{
+  const body={message:"Update S.G DZ remote config from control panel",content:textToB64(JSON.stringify(r.cfg,null,2)+"\n"),sha:currentSha,branch:BRANCH};
+  const res=await fetch(API,{method:"PUT",headers:{"Accept":"application/vnd.github+json","Authorization":`Bearer ${token}`,"Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify(body)});
+  if(!res.ok)throw new Error(await githubError(res));
+  const data=await res.json();
+  original=normalize(r.cfg);currentSha=data.content.sha;pendingPassword=null;
+  $("shaBadge").textContent="SHA: "+currentSha.slice(0,12)+"…";
+  $("diff").textContent="تحفظات التغييرات بنجاح.";
+  updatePasswordState(original);refreshPreview();
+  setStatus("تم الحفظ بنجاح في GitHub. التطبيق غادي يقرأ الإعدادات الجديدة عند الفتح أو الرجوع ليه.","ok");
+ }catch(e){setStatus("فشل الحفظ: "+e.message,"err");}
+}
+function hex(bytes){return[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,"0")).join("");}
+async function preparePassword(){
+ if(!original){setStatus("حمّل الإعدادات أولاً.","err");return;}
+ const p1=$("newPassword").value,p2=$("newPassword2").value;
+ if(p1.length<4){setStatus("كلمة السر قصيرة بزاف؛ دير على الأقل 4 حروف أو أرقام.","err");return;}
+ if(p1!==p2){setStatus("كلمتا السر ما متطابقينش.","err");return;}
+ if(!crypto.subtle){setStatus("هاد المتصفح ما كيدعمش WebCrypto. افتح اللوحة من رابط HTTPS.","err");return;}
+ setStatus("كنحسب بصمة كلمة السر في المتصفح...");
+ try{
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iterations=120000;
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(p1),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations,hash:"SHA-256"},key,256);
+  pendingPassword={passwordVersion:Math.max(0,Number(original.passwordVersion)||0)+1,passwordSalt:hex(salt),passwordHash:hex(bits),passwordIterations:iterations};
+  $("newPassword").value="";$("newPassword2").value="";
+  $("passwordState").textContent=`الحالة: تجهزات كلمة سر جديدة، النسخة ${pendingPassword.passwordVersion}. مازال خاصك تراجع وتحفظ.`;
+  review(false);setStatus("تجهزات كلمة السر الجديدة بلا ما تتحفظ كما هي. راجع التغييرات ثم احفظ.","ok");
+ }catch(e){setStatus("فشل حساب بصمة كلمة السر: "+e.message,"err");}
+}
+$("loadToken").onclick=()=>load(true);
+$("loadPublic").onclick=()=>load(false);
+$("clearToken").onclick=()=>{$("token").value="";loadedWithToken=false;$("save").disabled=true;$("mode").textContent="الرمز تمسح — قراءة فقط";setStatus("تمسح الرمز من ذاكرة الصفحة.");};
+$("review").onclick=()=>review(true);
+$("save").onclick=save;
+$("confirmSave").onclick=confirmSave;
+$("cancelSave").onclick=()=>$("confirmDialog").close();
+$("preparePassword").onclick=preparePassword;
+$("removePassword").onclick=()=>{
+ if(!original){setStatus("حمّل الإعدادات أولاً.","err");return;}
+ pendingPassword={passwordVersion:0,passwordSalt:"",passwordHash:"",passwordIterations:0};
+ $("passwordState").textContent="الحالة: تجهز حذف كلمة السر عن بُعد. مازال خاصك تراجع وتحفظ.";
+ review(false);setStatus("تجهز الحذف. راجع التغييرات ثم احفظ إذا كنت متأكد.","ok");
+};
+$("exportBtn").onclick=()=>{
+ const cfg=original?collect():defaults(),blob=new Blob([JSON.stringify(cfg,null,2)+"\n"],{type:"application/json"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="update-algeria-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("importFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const cfg=normalize(JSON.parse(await file.text()));if(!original)original=defaults();fill(cfg);review(false);setStatus("استوردنا JSON للمراجعة. مازال ما تحفظ حتى حاجة في GitHub.","ok");}
+ catch(err){setStatus("ملف JSON غير صحيح: "+err.message,"err");}
+ e.target.value="";
+};
+document.addEventListener("input",refreshPreview);
+fill(defaults());
+</script>
+</body>
+</html>
